@@ -2,6 +2,10 @@
 
 Official implementation of **Variance-Aware Sequence Policy Optimization (VA-SPO)**, built on top of [`verl`](https://github.com/verl-project/verl).
 
+## Introduction
+
+Existing policy optimization algorithms such as GRPO, DAPO, and GSPO apply a single static clipping range across all prompts—a *Static Dilemma* that prematurely truncates valuable exploration on hard, heterogeneous prompts while failing to suppress noisy gradients from hallucinated rollouts. **VA-SPO** addresses this by measuring the within-group standard deviation $\sigma_r$ of length-normalized sequence likelihood ratios and dynamically reshaping the sequence-level trust region with asymmetric hyperbolic bounds: it expands the upper clipping bound ($\epsilon_{\text{pos}} = \epsilon_{\text{high}} / (1 - \alpha \sigma_r)$) for positive advantages to retain rare correct reasoning paths, and compresses the lower bound ($\epsilon_{\text{neg}} = \epsilon_{\text{low}} / (1 + \beta \sigma_r)$) for negative advantages to filter out optimization noise. As $\sigma_r \to 0$ (or $\alpha = \beta = 0$), VA-SPO recovers static GSPO exactly, while improving reasoning performance across both VLMs and text-only LLMs.
+
 ## Installation
 
 Follow the standard `verl` environment setup (see [`README_verl.md`](README_verl.md) and [`docs/start/install.rst`](docs/start/install.rst) for Docker images and backend-specific wheels):
