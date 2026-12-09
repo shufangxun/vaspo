@@ -92,7 +92,7 @@ vllm = [
     "verl[verl-core]",
     "torch==2.14.0",
     "torchvision==0.29.0",
-    "torchaudio==2.11.0",
+    "torchaudio==2.11.1",
     # PyPI's 0.34.0 wheel is already a cu130 / torch-2.14 abi3 build, so it needs
     # no wheelhouse routing and no source build. 0.34 brings vLLM's reload lifecycle
     # (start_reload / finish_reload) the rollout refit uses.
@@ -108,7 +108,7 @@ sglang = [
     "verl[verl-core]",
     "torch==2.14.1",
     "torchvision==0.29.1",
-    "torchaudio==2.11.0",
+    "torchaudio==2.11.1",
     # sglang + sglang-kernel come from PyPI; upstream's 1.0.0 wheels are cu130 /
     # torch-2.14.1 builds already (sglang-kernel links libcudart.so.13).
     "sglang==1.0.0",
@@ -141,7 +141,7 @@ fsdp = [
     # and sglang (torch 2.14.1), and resolves to 2.14.1 when used standalone.
     "torch>=2.14.0,<2.15",
     "torchvision>=0.29.0,<0.30",
-    "torchaudio==2.11.0",
+    "torchaudio==2.11.1",
     "liger-kernel==0.8.4",
     "trl==0.27.0",
     "flash-linear-attention==0.5.2",
@@ -158,7 +158,7 @@ megatron = [
     "verl[cupy-cu130]",
     "torch>=2.14.0,<2.15",
     "torchvision>=0.29.0,<0.30",
-    "torchaudio==2.11.0",
+    "torchaudio==2.11.1",
     "nvidia-mathdx",
     "apex",
     "transformer-engine==2.20.2",
@@ -201,7 +201,7 @@ veomni = [
     "verl[cupy-cu130]",
     "torch>=2.14.0,<2.15",
     "torchvision>=0.29.0,<0.30",
-    "torchaudio==2.11.0",
+    "torchaudio==2.11.1",
     "liger-kernel==0.8.4",
     "trl==0.27.0",
     "flash-linear-attention==0.5.2",
@@ -241,7 +241,7 @@ cpu = [
     "verl[verl-core]",
     "torch==2.14.1",
     "torchvision==0.29.1",
-    "torchaudio==2.11.0",
+    "torchaudio==2.11.1",
     "transformers==5.18.0",
     # Plain source package (torch / numpy / packaging + one pybind11 C++ ext, no
     # CUDA toolchain), and it imports without TE / apex — both are optional there
