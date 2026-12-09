@@ -4,7 +4,7 @@ Official implementation of **Variance-Aware Sequence Policy Optimization (VA-SPO
 
 ## Introduction
 
-Existing policy optimization algorithms such as GRPO, DAPO, and GSPO apply a single static clipping range across all prompts—a *Static Dilemma* that prematurely truncates valuable exploration on hard, heterogeneous prompts while failing to suppress noisy gradients from hallucinated rollouts. **VA-SPO** addresses this by measuring the within-group standard deviation $\sigma_r$ of length-normalized sequence likelihood ratios and dynamically reshaping the sequence-level trust region with asymmetric hyperbolic bounds: it expands the upper clipping bound ($\epsilon_{\text{pos}} = \epsilon_{\text{high}} / (1 - \alpha \sigma_r)$) for positive advantages to retain rare correct reasoning paths, and compresses the lower bound ($\epsilon_{\text{neg}} = \epsilon_{\text{low}} / (1 + \beta \sigma_r)$) for negative advantages to filter out optimization noise. As $\sigma_r \to 0$ (or $\alpha = \beta = 0$), VA-SPO recovers static GSPO exactly, while improving reasoning performance across both VLMs and text-only LLMs.
+Existing policy optimization algorithms such as GRPO, DAPO, and GSPO apply a single static clipping range across all prompts—a *Static Dilemma* that prematurely truncates valuable exploration on hard, heterogeneous prompts while failing to suppress noisy gradients from hallucinated rollouts. **VA-SPO** addresses this by measuring the within-group standard deviation $`\sigma_r`$ of length-normalized sequence likelihood ratios and dynamically reshaping the sequence-level trust region with asymmetric hyperbolic bounds: it expands the upper clipping bound ($`\epsilon_{\text{pos}} = \epsilon_{\text{high}} / (1 - \alpha \sigma_r)`$) for positive advantages to retain rare correct reasoning paths, and compresses the lower bound ($`\epsilon_{\text{neg}} = \epsilon_{\text{low}} / (1 + \beta \sigma_r)`$) for negative advantages to filter out optimization noise. As $`\sigma_r \to 0`$ (or $`\alpha = \beta = 0`$), VA-SPO recovers static GSPO exactly, while improving reasoning performance across both VLMs and text-only LLMs.
 
 ## Installation
 
@@ -62,11 +62,11 @@ actor_rollout_ref.actor.clip_ratio_high=4e-4
 | Flag | Default | Description |
 | :--- | :---: | :--- |
 | `actor_rollout_ref.actor.policy_loss.loss_mode` | `"vanilla"` | Set to `"vaspo"` to enable VA-SPO. |
-| `actor_rollout_ref.actor.policy_loss.vaspo_alpha` | `1.0` | Positive upper-bound sensitivity ($\alpha \ge 0$). Recommended: `5.0` for VLMs, `1.0` for LLMs; `0.0` keeps upper bound static. |
-| `actor_rollout_ref.actor.policy_loss.vaspo_beta` | `1.0` | Negative lower-bound sensitivity ($\beta \ge 0$). Recommended: `5.0` for VLMs, `1.0` for LLMs; `0.0` keeps lower bound static. |
-| `actor_rollout_ref.actor.policy_loss.vaspo_pos_denom_min` | `0.05` | Minimum clamp on $(1 - \alpha \cdot \sigma_r)$ in $(0, 1]$ for numerical stability. |
-| `actor_rollout_ref.actor.clip_ratio_low` | `0.2` | Base lower clipping margin $\epsilon_{\text{low}}$ (recommended: `3e-4`). |
-| `actor_rollout_ref.actor.clip_ratio_high` | `0.2` | Base upper clipping margin $\epsilon_{\text{high}}$ (recommended: `4e-4`). |
+| `actor_rollout_ref.actor.policy_loss.vaspo_alpha` | `1.0` | Positive upper-bound sensitivity ($`\alpha \ge 0`$). Recommended: `5.0` for VLMs, `1.0` for LLMs; `0.0` keeps upper bound static. |
+| `actor_rollout_ref.actor.policy_loss.vaspo_beta` | `1.0` | Negative lower-bound sensitivity ($`\beta \ge 0`$). Recommended: `5.0` for VLMs, `1.0` for LLMs; `0.0` keeps lower bound static. |
+| `actor_rollout_ref.actor.policy_loss.vaspo_pos_denom_min` | `0.05` | Minimum clamp on $`(1 - \alpha \cdot \sigma_r)`$ in $`(0, 1]`$ for numerical stability. |
+| `actor_rollout_ref.actor.clip_ratio_low` | `0.2` | Base lower clipping margin $`\epsilon_{\text{low}}`$ (recommended: `3e-4`). |
+| `actor_rollout_ref.actor.clip_ratio_high` | `0.2` | Base upper clipping margin $`\epsilon_{\text{high}}`$ (recommended: `4e-4`). |
 | `actor_rollout_ref.actor.loss_agg_mode` | `"token-mean"` | Recommended: `"seq-mean-token-mean"`. |
 
 **Ablation toggles:**
