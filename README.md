@@ -1,6 +1,10 @@
 # VA-SPO: Variance-Aware Sequence Policy Optimization
 
-Official implementation of **Variance-Aware Sequence Policy Optimization (VA-SPO)**, built on top of [`verl`](https://github.com/verl-project/verl).
+[![AAAI 2027](https://img.shields.io/badge/AAAI-2027-blue)](https://arxiv.org/abs/2612.14253)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.14253-b31b1b.svg)](https://arxiv.org/abs/2612.14253)
+[![PDF](https://img.shields.io/badge/Paper-PDF-red.svg)](https://arxiv.org/pdf/2612.14253)
+
+Official implementation of **[Variance-Aware Sequence Policy Optimization (VA-SPO)](https://arxiv.org/abs/2612.14253)** (**AAAI 2027**), built on top of [`verl`](https://github.com/verl-project/verl).
 
 ## Introduction
 

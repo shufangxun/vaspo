@@ -7,6 +7,8 @@ VA-SPO is a sequence-level policy optimization algorithm built on top of GSPO (`
 
 When $`\sigma_r \to 0`$ (or $`\alpha = \beta = 0`$), VA-SPO recovers static GSPO exactly.
 
+Reference: [Variance-Aware Sequence Policy Optimization](https://arxiv.org/abs/2612.14253) (AAAI 2027).
+
 ## Canonical Scripts
 
 | Script                      | Modality | Infer | Train | Platform |
